@@ -38,3 +38,14 @@ Candidate wins, each measured as its own experiment:
   file and synthetic mixes (layouts, long lines, odd characters, XX-heavy).
 - Experiments logged to `~/.makefun/hunter/experiments/<slug>.jsonl`,
   at most 10; stop when material gains are exhausted.
+
+
+## Rev2 (2026-12-20, studi ranking 1)
+- Hipotesis: biaya load modul (type-strip + ESM import) > biaya validasi.
+  Terukur lokal: incumbent ESM main.ts CPU median ~262ms proses-utuh pada
+  practice (95.189 baris); trampoline require ~214ms; symlink main.ts ->
+  main.cjs ~149ms; CJS langsung di main.ts ~223ms.
+- Loop: head ter-peel + digit-run + tabel Int8 + skip indexOf; chunk besar
+  (1e12) dan pair-digit terukur lebih lambat, ditolak.
+- Fuzz oracle independen 60.000 baris 0 mismatch; contoh kit identik;
+  deterministik 2 run. Detail eksperimen di log hunter rev2.
