@@ -1,1 +1,1 @@
-main.cjs
+require('./main.cjs');
